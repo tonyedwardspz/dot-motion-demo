@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DotMotionDemo.ViewModels"
+             xmlns:dotmotion="clr-namespace:DotMotion.Effects;assembly=DotMotion.BorderBeam.Maui"
+             x:Class="DotMotionDemo.MainPage"
+             x:DataType="vm:PlaygroundViewModel"
+             Title="BorderBeam" BackgroundColor="#0B1020">
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#F1F4FC" />
+            <Setter Property="FontFamily" Value="OpenSansRegular" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style x:Key="Muted" TargetType="Label">
+            <Setter Property="TextColor" Value="#A5B2CB" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="LineHeight" Value="1.2" />
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontFamily" Value="OpenSansSemibold" />
+            <Setter Property="FontSize" Value="21" />
+        </Style>
+        <Style x:Key="Panel" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="#121A2B" />
+            <Setter Property="Stroke" Value="#28334B" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+            <Setter Property="Padding" Value="20" />
+        </Style>
+        <Style TargetType="Switch">
+            <Setter Property="OnColor" Value="#4E8AE1" />
+            <Setter Property="ThumbColor" Value="#D8E8FF" />
+        </Style>
+        <Style TargetType="Slider">
+            <Setter Property="MinimumTrackColor" Value="#47D4ED" />
+            <Setter Property="MaximumTrackColor" Value="#34415B" />
+            <Setter Property="ThumbColor" Value="#B8A1FF" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="TextColor" Value="#EDF4FF" />
+            <Setter Property="BackgroundColor" Value="#22314D" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="FontFamily" Value="OpenSansSemibold" />
+            <Setter Property="MinimumHeightRequest" Value="48" />
+            <Setter Property="Padding" Value="16,10" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <Grid Padding="24,14" ColumnDefinitions="*,Auto" BackgroundColor="#0B1020">
+            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                <BoxView Color="#47D4ED" WidthRequest="8" HeightRequest="8" CornerRadius="4" />
+                <Label Text="DotMotion" FontFamily="OpenSansSemibold" FontSize="18" />
+            </HorizontalStackLayout>
+            <Border Grid.Column="1" Stroke="#34415B" StrokeShape="RoundRectangle 8" Padding="10,5">
+                <Label Text="MAUI / .NET 11" FontSize="10" TextColor="#A9B9D6" />
+            </Border>
+        </Grid>
+
+                <VerticalStackLayout Grid.Row="1" Padding="24,4,24,8" Spacing="6" MaximumWidthRequest="720" HorizontalOptions="Fill">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding PreviewState}" FontSize="10" CharacterSpacing="1.8" TextColor="#8EE9D4" />
+                        <Label Grid.Column="1" Text="01 / CARD" FontSize="10" TextColor="#A5B2CB" />
+                    </Grid>
+                    <Grid Padding="10,10,10,12">
+                        <Border x:Name="PreviewCard" Stroke="#2B3853" StrokeShape="RoundRectangle 24" BackgroundColor="#151D30" Padding="22,16"
+                                dotmotion:BorderBeam.Palette="{Binding Palette}"
+                                dotmotion:BorderBeam.IsActive="{Binding Active}"
+                                dotmotion:BorderBeam.IsAnimating="{Binding Animating}"
+                                dotmotion:BorderBeam.Duration="{Binding Duration}"
+                                dotmotion:BorderBeam.LengthRatio="{Binding LengthRatio}"
+                                dotmotion:BorderBeam.LineEnabled="{Binding LineEnabled}"
+                                dotmotion:BorderBeam.LineWidth="{Binding LineWidth}"
+                                dotmotion:BorderBeam.InnerGlowEnabled="{Binding InnerGlow}"
+                                dotmotion:BorderBeam.OuterGlowEnabled="{Binding OuterGlow}"
+                                dotmotion:BorderBeam.PulseAmount="{Binding PulseAmount}"
+                                dotmotion:BorderBeam.IsEnabled="{Binding EffectEnabled}">
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label Text="A little light.&#10;A lot of character." FontSize="23" FontFamily="OpenSansSemibold" />
+                                <Label Text="An ordinary MAUI Border, brought to life." Style="{StaticResource Muted}" />
+                                <Label Text="{Binding Palette, StringFormat='PALETTE · {0}'}" FontSize="10" CharacterSpacing="1.5" TextColor="#B8C8E4" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+
+
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="24,14,24,36" Spacing="24" MaximumWidthRequest="720" HorizontalOptions="Fill">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="MEET BORDERBEAM" FontSize="11" CharacterSpacing="2.5" TextColor="#47D4ED" />
+                    <Label Text="A border with a little energy." FontSize="25" FontFamily="OpenSansSemibold" LineHeight="1.05" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Tune the card above, try native interactions below, then copy the XAML. The preview stays in view as you explore." Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+
+
+                <Border Style="{StaticResource Panel}">
+                    <VerticalStackLayout Spacing="16">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Make it yours" Style="{StaticResource SectionTitle}" VerticalOptions="Center" SemanticProperties.HeadingLevel="Level2" />
+                            <Button Grid.Column="1" Text="Reset" Clicked="OnResetClicked" FontSize="12" Padding="12,6" BackgroundColor="#29334D" />
+                        </Grid>
+                        <Label Text="These settings change the card above. Reset restores the package defaults." Style="{StaticResource Muted}" />
+                        <Label Text="Colour palette" FontFamily="OpenSansSemibold" />
+                        <Picker Title="Choose a palette" ItemsSource="{Binding Palettes}" SelectedItem="{Binding Palette, Mode=TwoWay}" TextColor="#F1F4FC" TitleColor="#A5B2CB" BackgroundColor="#1C2840" AutomationId="PalettePicker" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout VerticalOptions="Center"><Label Text="Attach effect" /><Label Text="Remove and reattach the decoration" Style="{StaticResource Muted}" /></VerticalStackLayout>
+                            <Switch Grid.Column="1" IsToggled="{Binding EffectEnabled}" AutomationId="EffectSwitch" SemanticProperties.Description="Attach effect to preview card" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout VerticalOptions="Center"><Label Text="Light visible" /><Label Text="IsActive fades the light in or out" Style="{StaticResource Muted}" /></VerticalStackLayout>
+                            <Switch Grid.Column="1" IsToggled="{Binding Active}" AutomationId="ActiveSwitch" SemanticProperties.Description="Preview light visible" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout VerticalOptions="Center"><Label Text="Motion" /><Label Text="Pause while keeping the light visible" Style="{StaticResource Muted}" /></VerticalStackLayout>
+                            <Switch Grid.Column="1" IsToggled="{Binding Animating}" AutomationId="MotionSwitch" SemanticProperties.Description="Preview animation running" />
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="#28334B" />
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Seconds per lap" /><Label Grid.Column="1" Text="{Binding Duration, StringFormat='{0:F1} s'}" TextColor="#8DDFF0" /></Grid>
+                        <Slider Minimum="0.5" Maximum="8" Value="{Binding Duration}" SemanticProperties.Description="Seconds per animation lap" />
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Lit perimeter" /><Label Grid.Column="1" Text="{Binding LengthRatio, StringFormat='{0:P0}'}" TextColor="#8DDFF0" /></Grid>
+                        <Slider Minimum="0.05" Maximum="1" Value="{Binding LengthRatio}" SemanticProperties.Description="Fraction of perimeter illuminated" />
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Line width" /><Label Grid.Column="1" Text="{Binding LineWidth, StringFormat='{0:F1} dp'}" TextColor="#8DDFF0" /></Grid>
+                        <Slider Minimum="0.5" Maximum="4" Value="{Binding LineWidth}" SemanticProperties.Description="Outline width" />
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Breathing intensity" /><Label Grid.Column="1" Text="{Binding PulseAmount, StringFormat='{0:P0}'}" TextColor="#8DDFF0" /></Grid>
+                        <Slider Minimum="0" Maximum="1" Value="{Binding PulseAmount}" SemanticProperties.Description="Glow breathing intensity" />
+                        <Label Text="At 0%, breathing is off. A higher lap duration makes the beam travel more slowly." Style="{StaticResource Muted}" />
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Contour line" VerticalOptions="Center" /><Switch Grid.Column="1" IsToggled="{Binding LineEnabled}" SemanticProperties.Description="Contour line visible" /></Grid>
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Inner glow" VerticalOptions="Center" /><Switch Grid.Column="1" IsToggled="{Binding InnerGlow}" SemanticProperties.Description="Inner glow visible" /></Grid>
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Outer glow" VerticalOptions="Center" /><Switch Grid.Column="1" IsToggled="{Binding OuterGlow}" SemanticProperties.Description="Outer glow visible" /></Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Same effect. Real controls." Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="These examples keep their own settings. The effect decorates each native control; its normal behaviour stays available." Style="{StaticResource Muted}" />
+                    <Grid Padding="8"><Button Text="Press and hold me" Clicked="OnDemoClicked" CornerRadius="16" BackgroundColor="#1F2C47"
+                        dotmotion:BorderBeam.Palette="Ocean" dotmotion:BorderBeam.IsEnabled="True" /></Grid>
+                    <Label Text="{Binding ButtonResult}" Style="{StaticResource Muted}" />
+                    <Label Text="02 / INPUT" FontSize="10" CharacterSpacing="1.8" TextColor="#A5B2CB" />
+                    <Grid Padding="8">
+                        <Entry x:Name="DemoEntry" Text="{Binding Message, Mode=TwoWay}" Placeholder="Tap here and type something…" TextColor="#F1F4FC" PlaceholderColor="#A5B2CB" BackgroundColor="#19243A" HeightRequest="56"
+                               ReturnType="Done" Completed="OnEntryCompleted"
+                               dotmotion:BorderBeam.Palette="Aurora" dotmotion:BorderBeam.CornerRadius="0"
+                               dotmotion:BorderBeam.InputHorizontalPadding="14" dotmotion:BorderBeam.RemoveNativeBorder="True"
+                               dotmotion:BorderBeam.IsEnabled="True" />
+                    </Grid>
+                    <Label Text="Focus makes the input outline full and stationary. Tap Done to return to the travelling beam. The button brightens while pressed." Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource Panel}">
+                    <VerticalStackLayout Spacing="16">
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Take the XAML" Style="{StaticResource SectionTitle}" VerticalOptions="Center" SemanticProperties.HeadingLevel="Level2" /><Button Grid.Column="1" Text="Copy" Clicked="OnCopyClicked" FontSize="12" Padding="12,6" /></Grid>
+                        <Label Text="After registering your connector, add this namespace to the page:" Style="{StaticResource Muted}" />
+                        <Label Text="xmlns:dotmotion=&quot;clr-namespace:DotMotion.Effects;assembly=DotMotion.BorderBeam.Maui&quot;" FontSize="11" TextColor="#8DDFF0" />
+                        <ScrollView Orientation="Horizontal"><Label Text="{Binding XamlSnippet}" FontFamily="{OnPlatform Android=monospace, iOS=Menlo}" FontSize="11" TextColor="#C5D6F5" /></ScrollView>
+                        <Label x:Name="CopyStatus" Text="The snippet follows the live card settings." Style="{StaticResource Muted}" SemanticProperties.Description="Copy status" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="How it works" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="1. Reference BorderBeam and one rendering connector.&#10;2. Register the connector in MauiProgram.&#10;3. Attach BorderBeam.IsEnabled to your control.&#10;4. Bind appearance and motion to your app state." Style="{StaticResource Muted}" />
+                    <Label Text="BorderBeam 1.0.1 · iOS + Android&#10;Uniform rectangular corners only. Leave space for the outer glow. System reduced motion can pause animation." Style="{StaticResource Muted}" />
+                    <Button Text="View DotMotion on GitHub ↗" Clicked="OnRepositoryClicked" BackgroundColor="Transparent" BorderWidth="1" BorderColor="#34415B" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
